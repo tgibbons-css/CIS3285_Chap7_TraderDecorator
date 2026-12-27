@@ -11,9 +11,9 @@ public class AdjustTradeDataProvider : ITradeDataProvider
         this.baseProvider = baseProvider;
     }
 
-    public IEnumerable<string> ReadTradeData()
+    public async Task<IEnumerable<string>> ReadTradeDataAsync()
     {
-        IEnumerable<string> trades = baseProvider.ReadTradeData();
+        IEnumerable<string> trades = await baseProvider.ReadTradeDataAsync();
         List<string> adjustedTrades = new List<string>();
 
         foreach (string trade in trades)
